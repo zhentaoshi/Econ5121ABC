@@ -96,7 +96,10 @@
     \includegraphics[width = 0.5 \textwidth]{fig/solar-panels.jpg}
 \end{center}
 
+\textbf{Textbook: Verbeek, Chapter 10}
+
     \begin{itemize}
+    
         \item Cross-sectional datasets collected at different time points  
         \item Group-specific intercept  (one way to handle endogeneity)
         \item Real data: \url{https://www.kaggle.com/code/frankshi0/penn-world-table}
@@ -211,13 +214,17 @@ Real data: \url{https://www.kaggle.com/datasets/frankshi0/nber-ces-manufacturing
     \begin{itemize}
         \item Direct Estimation with $N$ dummy variables
         $$y_{it} = \sum_{j=1}^N \alpha_{j} \mathbf{I}(i=j) +X_{it}'\beta +u_{it}  $$
-    \end{itemize}
-
-
-\[
+    \item Equivalently, it can be written in matrix form as
+    \[
 Y = D\,\alpha + X\,\beta + u, \qquad
 D := I_{N} \otimes \mathbf{1}_{T}.
 \]
+
+
+
+    \end{itemize}
+
+
 % where \(Y \in \mathbb{R}^{NT}\), \(D \in \mathbb{R}^{NT \times N}\), \(X \in \mathbb{R}^{NT \times p}\), \(\alpha \in \mathbb{R}^{N}\), \(\beta \in \mathbb{R}^{p}\), and \(u \in \mathbb{R}^{NT}\).
 
 
@@ -342,7 +349,7 @@ D := I_{N} \otimes \mathbf{1}_{T}.
 
 \begin{frame}{Within Estimator}
     \begin{itemize}
-        \item Within estimator (or equivalently the FE estimator):
+        \item The within estimator (or equivalently the FE estimator):
         \[
             \widehat{\beta} _{FE}=\left(\tilde{X}'\tilde{X}\right)^{-1}\tilde{X}'\tilde{Y}  
         \]
@@ -369,7 +376,7 @@ D := I_{N} \otimes \mathbf{1}_{T}.
         E\left[ X_{it} u_{is} \right] = 0 \quad \text{for all } s, t \in \{1, \ldots, T\}.
         \]
 
-        \item Interpretation: no correlation of the error term $u_{is}$ with the regressor $X_{it}$ in the past, the present, and the future.
+        \item Interpretation: no correlation of the error term $u_{is}$ with the regressor $X_{it}$ in \textbf{the past, the present, and the future}.
     \end{itemize}
 \end{frame}
 

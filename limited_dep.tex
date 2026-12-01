@@ -177,7 +177,7 @@
     \begin{itemize}
         \item To ensure predicted probability inside \( [0,1] \), pick some \( G(\cdot ) : \mathbb{R} \to \left[ 0, 1\right] \) to model 
         \[
-        E\left( y _{i} = 1 \mid X_{i} \right) = G (X'_i \beta) 
+        E\left( y _{i}  \mid X_{i} \right) = G (X'_i \beta) 
         \]
         \item Popular choices
         \begin{itemize}
@@ -369,7 +369,7 @@ Log-likelihood (cross-entropy loss) is
         \item Unobservable error $\varepsilon_{i} \mid X_{i}$ is assumed to be either logistic or normal
         \item Likelihood of individual observation \[ \Pr \left( y_i = j \right) = \sum_{j=1}^{M} P_{ij} \mathbb{I}\left\{ y_i = j \right\}\]
         \item Likelihood of the $N$-observation sample 
-    \[ L\left( \theta \right) = \prod_{i =1} ^{N} \Pr \left( y_i = j \right)\]
+    \[ L_N\left( \theta \right) = \prod_{i =1} ^{N} \Pr \left( y_i = j \right)\]
     \end{itemize}
     
 \end{frame}
@@ -437,7 +437,7 @@ Log-likelihood (cross-entropy loss) is
         \item Normalize $\mu_{i1} = 0$ for all $i$. Usually for the "other" group.
         \item Equivalent to $\beta_{j=1} = 0$ (including the intercept)
         \item Parameters: $\left( \beta; \mbox{ and }  \beta_2, \beta_3, \dots, \beta_M\right)$
-    \[L\left( \theta \right) = \prod_{i=1}^{N} \left\{ \sum_{j=1}^{M} \mathbb{I} \left( y_{i} = j \right)\left( \frac{\exp \left( \mu_{ij} \right)}{1 +  \sum_{k=2}^{M} \exp \left( \mu_{ik} \right)} \right) \right\}\]
+    \[L_N\left( \theta \right) = \prod_{i=1}^{N} \left\{ \sum_{j=1}^{M} \mathbb{I} \left( y_{i} = j \right)\left( \frac{\exp \left( \mu_{ij} \right)}{1 +  \sum_{k=2}^{M} \exp \left( \mu_{ik} \right)} \right) \right\}\]
     where $\mu_{i1} = 0$ by standardization.
     
     
